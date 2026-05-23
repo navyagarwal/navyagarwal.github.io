@@ -1,12 +1,14 @@
 const galleryItems = [
-  { type: 'paintings', title: 'Bird on Branch', description: 'Watercolor painting inspired by nature.', imageUrl: 'https://images.unsplash.com/photo-1703587820568-9fe0321a592e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
+  { type: 'paintings', title: 'Wildflowers in Oils', description: "This painting was started when dandelions was still trending on social media, a huge part of it was painted with that song in the background. It was supposed to be an introduction to oils, basic ass piece that I couldn't care less about. BUT it's taken 6 plus sittings over a span of 2 years to complete (I just lost patience to add more details), yikes. In my defense each layer of oil paint does take almost a week to dry out completely, by which time I've already forgotten about the painting's existence till a random saturday months later. Also oils are just fucking hard. In conclusion, more respect to the old masters, 13-layers-of-acrylic-paint-in-one-hour navya could never.", imageUrl: 'assets/gallery-paintings/wildflowers-in-oils.jpg' },
+  { type: 'paintings', title: 'Sunset at Anjuna Beach', description: 'This painting was created as a gift to a very good friend. It is an ode to a beautiful sunset we witnessed while parasailing over the swelling waves of the Arabian Sea at Anjuna beach, Goa, India; during which none of us had our phones on us and consequently no pictures were captured. So this is a keep-sake rendition of that evening which forms a core memory for us.', imageUrl: 'assets/gallery-paintings/anjuna-beach-soft-pastels.jpg' },
+  { type: 'paintings', title: 'Van Gogh Inspired Sunflower Field', description: 'I like to think that I find beauty and meaning in every artist\'s work; and yet I am unexplainably biased towards the works of Van Gogh: maybe it\'s the colours, the swirrling brush strokes or the knowledge that this work comes from a life lived in anonymity and a lot of pain. It is said that Van Gogh could paint because his brother, Theo, made it possible. He stood by Vincent through years of obscurity, paid his bills, and made it possible for him to keep creating when the world gave him little reason to believe in himself. Makes me wonder how many dreams survive only because someone, somewhere, chooses to keep believing.', imageUrl: 'assets/gallery-paintings/vangogh-inspired.jpg' },
+  { type: 'paintings', title: 'Beach Sunset in Soft Pastels', description: '', imageUrl: 'assets/gallery-paintings/beach-sunset-in-softpastels.jpg' },
+  { type: 'paintings', title: 'Beyond', description: '', imageUrl: 'assets/gallery-paintings/beyond.jpg' },
+  { type: 'paintings', title: 'Mother', description: '', imageUrl: 'assets/gallery-paintings/mother.jpg' },
+  { type: 'paintings', title: 'Dreams', description: '', imageUrl: 'assets/gallery-paintings/dreams.jpg' },  
   { type: 'me', title: 'Portrait', description: 'A portrait moment.', imageUrl: 'https://images.unsplash.com/photo-1686044905964-f0c1e55be7ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
-  { type: 'paintings', title: 'Abstract Landscape', description: 'Earthy tones and textures.', imageUrl: 'https://images.unsplash.com/photo-1750327324364-6700eab9ad7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
   { type: 'me', title: 'Green Day', description: 'One of my favorite captures.', imageUrl: 'https://images.unsplash.com/photo-1616240935766-3ae6a1009f7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
-  { type: 'paintings', title: 'Sailboats', description: 'Abstract seascape study.', imageUrl: 'https://images.unsplash.com/photo-1713731267883-2e1486c3469b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
   { type: 'me', title: 'Studio Time', description: 'Making and thinking.', imageUrl: 'https://images.unsplash.com/photo-1656107757623-90be1e38db91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
-  { type: 'paintings', title: 'Green Hills', description: 'Landscape exploration in green.', imageUrl: 'https://images.unsplash.com/photo-1713813879071-6d4bd86de919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
-  { type: 'paintings', title: 'House & Trees', description: 'Countryside scene.', imageUrl: 'https://images.unsplash.com/photo-1703587820516-9836062c8172?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' }
 ];
 const blogPosts = [
   { id: '1', title: 'First Blog Post Title', date: 'March 15, 2024', excerpt: 'A short excerpt or introduction to what this post is about. Something interesting that makes people want to read more.', body: 'A short excerpt or introduction to what this post is about. Something interesting that makes people want to read more. This is the full post body in static mode.' },
@@ -58,6 +60,23 @@ function closeLightbox() {
 function closeProjectModal() {
   if (!projectModal) return;
   projectModal.hidden = true;
+}
+
+function renderLightboxCaption(title, description) {
+  if (!lightboxCaption) return;
+  lightboxCaption.innerHTML = '';
+
+  const titleEl = document.createElement('p');
+  titleEl.className = 'lightbox-caption-title';
+  titleEl.textContent = title || '';
+  lightboxCaption.appendChild(titleEl);
+
+  if (description) {
+    const descriptionEl = document.createElement('p');
+    descriptionEl.className = 'lightbox-caption-description';
+    descriptionEl.textContent = description;
+    lightboxCaption.appendChild(descriptionEl);
+  }
 }
 
 function renderGallery(filter) {
@@ -164,7 +183,7 @@ if (grid && lightbox && lightboxImage && lightboxCaption) {
     lightboxImage.src = image.src;
     const title = image.dataset.title || '';
     const description = image.dataset.description || '';
-    lightboxCaption.textContent = description ? `${title}: ${description}` : title;
+    renderLightboxCaption(title, description);
     lightbox.hidden = false;
   });
 }

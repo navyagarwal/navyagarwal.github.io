@@ -113,7 +113,19 @@ body {
 .lightbox-layout { display: flex; gap: 20px; align-items: center; }
 .lightbox img { max-height: 78vh; max-width: 100%; border-radius: 10px; }
 .lightbox figcaption { color: #fff; margin-top: 8px; }
-.lightbox-caption { max-width: 280px; margin-top: 0; line-height: 1.6; }
+.lightbox-caption { max-width: 420px; margin-top: 0; line-height: 1.6; }
+.lightbox-caption-title {
+  margin: 0;
+  display: block;
+  font-size: clamp(1.12rem, 1.04rem + 0.24vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lightbox-caption-description {
+  margin: 0.4rem 0 0;
+  font-size: clamp(0.88rem, 0.84rem + 0.12vw, 0.96rem);
+  line-height: 1.55;
+}
 .lightbox-close {
   position: absolute;
   top: 16px;
