@@ -30,9 +30,9 @@
           <img src="./display_picture.jpg" alt="Navya Agarwal" class="profile-image" style="filter: brightness(1.3) contrast(1.1) opacity(0.9);"/>
           <div>
             <p class="bio">
-              A few sentences about yourself, your interests, and what drives you.
-              What makes you unique? What are you passionate about?
-              This is your space to introduce yourself beyond the resume.
+              Hi, I'm Navya. I work in tech, though I don't think tech is really the point for me. 
+              I just like good ideas, and software happens to be one of the few ways you can take something from your head and make it real, which is pretty cool. 
+              I made this website because I want to feel like a participant in life, not just an observer, and I figured having a place to put things might push me to do more interesting stuff worth sharing.
             </p>
             <div class="contact-list">
               <p>
@@ -71,6 +71,15 @@
 
         <div class="container">
           <h2 class="section-title">interesting things i have built/done</h2>
+          <div class="wip-card" role="status" aria-live="polite">
+            <img src="./assets/wip.png" alt="Work in progress sign" class="wip-image" />
+            <div class="wip-copy">
+              <p class="wip-kicker">little construction zone</p>
+              <h3>Projects are brewing</h3>
+              <p>I am building this section out right now. Fresh experiments and full project stories coming soon.</p>
+            </div>
+          </div>
+          <!--
           <div class="projects-grid">
             <article class="project-card" data-project-id="1">
               <div class="project-head"><h3>Project One</h3><span>2024</span></div>
@@ -89,6 +98,7 @@
               <p>A mixed-format sample with image, link, and a longer description to test variable content density.</p>
             </article>
           </div>
+          -->
         </div>
       </section>
 
@@ -104,7 +114,17 @@
       </section>
 
       <section class="view" data-view="/blog" hidden>
-        <div class="container blog-list" id="blog-list"></div>
+        <div class="container">
+          <div class="wip-card wip-card-blog" role="status" aria-live="polite">
+            <img src="./assets/wip.png" alt="Work in progress sign" class="wip-image" />
+            <div class="wip-copy">
+              <p class="wip-kicker">scribbles loading</p>
+              <h3>Blog under active writing</h3>
+              <p>Drafts are in progress. This corner will soon have essays, notes, and stories worth reading.</p>
+            </div>
+          </div>
+          <!-- <div class="blog-list" id="blog-list"></div> -->
+        </div>
       </section>
 
       <section class="view" data-view="/blog-post" hidden>
