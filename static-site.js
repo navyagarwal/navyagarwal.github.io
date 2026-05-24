@@ -1,11 +1,11 @@
 const galleryItems = [
-  { type: 'paintings', title: 'Wildflowers in Oils', description: "This painting was started when dandelions was still trending on social media, a huge part of it was painted with that song in the background. It was supposed to be an introduction to oils, basic ass piece that I couldn't care less about. BUT it's taken 6 plus sittings over a span of 2 years to complete (I just lost patience to add more details), yikes. In my defense each layer of oil paint does take almost a week to dry out completely, by which time I've already forgotten about the painting's existence till a random saturday months later. Also oils are just fucking hard. In conclusion, more respect to the old masters, 13-layers-of-acrylic-paint-in-one-hour navya could never.", imageUrl: 'assets/gallery-paintings/wildflowers-in-oils.jpg' },
-  { type: 'paintings', title: 'Sunset at Anjuna Beach', description: 'This painting was created as a gift to a very good friend. It is an ode to a beautiful sunset we witnessed while parasailing over the swelling waves of the Arabian Sea at Anjuna beach, Goa, India; during which none of us had our phones on us and consequently no pictures were captured. So this is a keep-sake rendition of that evening which forms a core memory for us.', imageUrl: 'assets/gallery-paintings/anjuna-beach-soft-pastels.jpg' },
-  { type: 'paintings', title: 'Van Gogh Inspired Sunflower Field', description: 'I like to think that I find beauty and meaning in every artist\'s work; and yet I am unexplainably biased towards the works of Van Gogh: maybe it\'s the colours, the swirrling brush strokes or the knowledge that this work comes from a life lived in anonymity and a lot of pain. It is said that Van Gogh could paint because his brother, Theo, made it possible. He stood by Vincent through years of obscurity, paid his bills, and made it possible for him to keep creating when the world gave him little reason to believe in himself. Makes me wonder how many dreams survive only because someone, somewhere, chooses to keep believing.', imageUrl: 'assets/gallery-paintings/vangogh-inspired.jpg' },
-  { type: 'paintings', title: 'Beach Sunset in Soft Pastels', description: '', imageUrl: 'assets/gallery-paintings/beach-sunset-in-softpastels.jpg' },
-  { type: 'paintings', title: 'Beyond', description: '', imageUrl: 'assets/gallery-paintings/beyond.jpg' },
-  { type: 'paintings', title: 'Mother', description: '', imageUrl: 'assets/gallery-paintings/mother.jpg' },
-  { type: 'paintings', title: 'Dreams', description: '', imageUrl: 'assets/gallery-paintings/dreams.jpg' },  
+  { type: 'paintings', title: 'Wildflowers in Oils', metadata: 'December 2024, Oils on A3 Canvas sheet', description: "This painting was started when dandelions was still trending on social media, a huge part of it was painted with that song in the background. It was supposed to be an introduction to oils, basic ass piece that I couldn't care less about. BUT it's taken 6 plus sittings over a span of 2 years to complete (I just lost patience to add more details), yikes. In my defense each layer of oil paint does take almost a week to dry out completely, by which time I've already forgotten about the painting's existence till a random saturday months later. Also oils are just fucking hard. In conclusion, more respect to the old masters, 13-layers-of-acrylic-paint-in-one-hour navya could never.", imageUrl: 'assets/gallery-paintings/wildflowers-in-oils.jpg' },
+  { type: 'paintings', title: 'Sunset at Anjuna Beach', metadata: 'February 2024, Soft Pastels on a Canvas board', description: 'This painting was created as a gift to a very good friend. It is an ode to a beautiful sunset we witnessed while parasailing over the swelling waves of the Arabian Sea at Anjuna beach, Goa, India; during which none of us had our phones on us and consequently no pictures were captured. So this is a keep-sake rendition of that evening which forms a core memory for us.', imageUrl: 'assets/gallery-paintings/anjuna-beach-soft-pastels.jpg' },
+  { type: 'paintings', title: 'Van Gogh Inspired Sunflower Field', metadata: 'March 2026, Acrylics on Canvas sheet (aspect ratio ~4:3 as the original starry night painting)', description: 'I like to think that I find beauty and meaning in every artist\'s work; and yet I am unexplainably biased towards the works of Van Gogh: maybe it\'s the colours, the swirrling brush strokes or the knowledge that this work comes from a life lived in anonymity and a lot of pain. It is said that Van Gogh could paint because his brother, Theo, made it possible. He stood by Vincent through years of obscurity, paid his bills, and made it possible for him to keep creating when the world gave him little reason to believe in himself. Makes me wonder how many dreams survive only because someone, somewhere, chooses to keep believing.', imageUrl: 'assets/gallery-paintings/vangogh-inspired.jpg' },
+  { type: 'paintings', title: 'Beach Sunset in Soft Pastels', metadata: 'October 2025, Soft Pastels on a tiny Canvas board', description: 'A generic beach sunset painted in an empty hour-long slot between two meetings.', imageUrl: 'assets/gallery-paintings/beach-sunset-in-softpastels.jpg' },
+  { type: 'paintings', title: 'Beyond', metadata: 'October 2021, Mixed Media on 300GSM A3 sheet',  description: 'This painting was inspired by some goldfish painting I saw on Pinterest and got obsessed with. So the rest of the painting was essentially made to house those goldfish, LOL. Over time, I started seeing the painting differently. The goldfish inside the glass bowl began to feel like the thoughts inside our own heads, swirling around in familiar circles. Outside of it sits an ocean, chaotic and alive, full of things far stranger and bigger than we can fully comprehend. Perhaps there is always more beyond the limits of our own thinking.', imageUrl: 'assets/gallery-paintings/beyond.jpg' },
+  { type: 'paintings', title: 'Mother', metadata: 'Acrylics on A3 Canvas sheet', description: 'This is a painting inspired by Frida Kahlo\'s \"The Love Embrace of the Universe\". I have always found the colours and themes in Frida\'s paintings very grim - beautiful, but rooted in emotions and experiences I can empathize with, but not relate to. So here is my very cheerful (albeit much shallower in symbolism) adaptation of her work.', imageUrl: 'assets/gallery-paintings/mother.jpg' },
+  { type: 'paintings', title: 'Dreams', metadata: 'Acrylics on A3 Canvas sheet', description: 'The artistic inspiration behind this piece came from the floating lanterns of my all-time favourite comfort movie, Tangled. The core idea here is about dreams, and the strange contradiction they carry. Our own dreams feel deeply personal, almost world-defining. Yet every person on this planet carries dreams of their own, millions of them overlapping, colliding, and sometimes impossible to coexist with one another. Somehow, we continue to hold onto them anyway.', imageUrl: 'assets/gallery-paintings/dreams.jpg' },  
   { type: 'me', title: 'Portrait', description: 'A portrait moment.', imageUrl: 'https://images.unsplash.com/photo-1686044905964-f0c1e55be7ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
   { type: 'me', title: 'Green Day', description: 'One of my favorite captures.', imageUrl: 'https://images.unsplash.com/photo-1616240935766-3ae6a1009f7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
   { type: 'me', title: 'Studio Time', description: 'Making and thinking.', imageUrl: 'https://images.unsplash.com/photo-1656107757623-90be1e38db91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080' },
@@ -62,7 +62,16 @@ function closeProjectModal() {
   projectModal.hidden = true;
 }
 
-function renderLightboxCaption(title, description) {
+function escapeHtmlAttr(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderLightboxCaption(title, metadata, description) {
   if (!lightboxCaption) return;
   lightboxCaption.innerHTML = '';
 
@@ -70,6 +79,13 @@ function renderLightboxCaption(title, description) {
   titleEl.className = 'lightbox-caption-title';
   titleEl.textContent = title || '';
   lightboxCaption.appendChild(titleEl);
+
+  if (metadata) {
+    const metadataEl = document.createElement('p');
+    metadataEl.className = 'lightbox-caption-metadata';
+    metadataEl.textContent = metadata;
+    lightboxCaption.appendChild(metadataEl);
+  }
 
   if (description) {
     const descriptionEl = document.createElement('p');
@@ -82,7 +98,7 @@ function renderLightboxCaption(title, description) {
 function renderGallery(filter) {
   const items = galleryItems.filter((item) => item.type === filter);
   grid.innerHTML = items
-    .map((item) => `<div class="gallery-card"><img src="${item.imageUrl}" alt="${item.title}" data-title="${item.title}" data-description="${item.description || ''}" /></div>`)
+    .map((item) => `<div class="gallery-card"><img src="${escapeHtmlAttr(item.imageUrl)}" alt="${escapeHtmlAttr(item.title)}" data-title="${escapeHtmlAttr(item.title)}" data-metadata="${escapeHtmlAttr(item.metadata || '')}" data-description="${escapeHtmlAttr(item.description || '')}" /></div>`)
     .join('');
 }
 
@@ -182,8 +198,9 @@ if (grid && lightbox && lightboxImage && lightboxCaption) {
     if (!image) return;
     lightboxImage.src = image.src;
     const title = image.dataset.title || '';
+    const metadata = image.dataset.metadata || '';
     const description = image.dataset.description || '';
-    renderLightboxCaption(title, description);
+    renderLightboxCaption(title, metadata, description);
     lightbox.hidden = false;
   });
 }
