@@ -20,6 +20,7 @@
           <a href="#/" data-route-link="/">about</a>
           <a href="#/gallery" data-route-link="/gallery">gallery</a>
           <a href="#/blog" data-route-link="/blog">blog</a>
+          <a href="#/friends" data-route-link="/friends">updates</a>
         </nav>
       </div>
     </header>
@@ -71,12 +72,10 @@
 
         <div class="container">
           <h2 class="section-title">interesting things i have built/done</h2>
-          <div class="wip-card" role="status" aria-live="polite">
+          <div class="wip-card wip-card-minimal" role="status" aria-live="polite">
             <img src="./assets/wip.png" alt="Work in progress sign" class="wip-image" />
             <div class="wip-copy">
-              <p class="wip-kicker">little construction zone</p>
-              <h3>Projects are brewing</h3>
-              <p>I am building this section out right now. Fresh experiments and full project stories coming soon.</p>
+              <p class="wip-single-line">construction zone, back soon with fun things.</p>
             </div>
           </div>
           <!--
@@ -115,12 +114,10 @@
 
       <section class="view" data-view="/blog" hidden>
         <div class="container">
-          <div class="wip-card wip-card-blog" role="status" aria-live="polite">
+          <div class="wip-card wip-card-blog wip-card-minimal" role="status" aria-live="polite">
             <img src="./assets/wip.png" alt="Work in progress sign" class="wip-image" />
             <div class="wip-copy">
-              <p class="wip-kicker">scribbles loading</p>
-              <h3>Blog under active writing</h3>
-              <p>Drafts are in progress. This corner will soon have essays, notes, and stories worth reading.</p>
+              <p class="wip-single-line">construction zone, back soon with fun things.</p>
             </div>
           </div>
           <!-- <div class="blog-list" id="blog-list"></div> -->
@@ -135,7 +132,25 @@
           <p id="blog-post-body"></p>
         </div>
       </section>
+
+      <section class="view" data-view="/friends" hidden>
+        <div class="container friends-wrap">
+          <section class="friends-simple" aria-label="for friends">
+            <p class="friends-copy">If you're family/friends (or just here for life updates), I'll send a lil email when I post a blog or project or anything interesting.</p>
+            <form id="friends-subscribe-form" class="friends-form" novalidate>
+              <div class="friends-inline">
+                <input id="friends-email" name="email" type="email" autocomplete="email" placeholder="blahblahblah@yadayada.com" aria-label="email id" required />
+                <button type="submit">i'm in!</button>
+              </div>
+              <p id="friends-subscribe-status" class="friends-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
     </main>
+
+    <iframe name="brevo-submit-frame" title="brevo-submit-frame" hidden></iframe>
 
     <div id="lightbox" class="lightbox" hidden>
       <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Close">x</button>
@@ -157,6 +172,9 @@
       </article>
     </div>
 
+    <script>
+      window.BREVO_HOSTED_FORM_URL = "https://f395d3db.sibforms.com/serve/MUIFAASnTbBNv0Mb4Ipl1slVLRQmDzWpRmC5qM66PeJCRNVcm-6z8k8loM8rcT8BQQ1ty1Gh_9Ds0oH1nkue7mIm110ze6YbmHXX-EPCqzHlvMjClcMftOGsEq7m7GDETCm1xwmu7kPvjuXVZpm_3-bDhV7yPjZRm0IeqGwJ8GsmAXYaMeMh-29TvWDR0Sn5XUpe6v89yWUQ_y4p3w==";
+    </script>
     <script src="./static-site.js"></script>
   </body>
 </html>

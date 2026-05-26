@@ -5,13 +5,14 @@ const galleryItems = [
   { type: 'paintings', title: 'Beach Sunset in Soft Pastels', metadata: 'October 2025, Soft Pastels on a tiny Canvas board', description: 'A generic beach sunset painted in an empty hour-long slot between two meetings.', imageUrl: 'assets/gallery-paintings/beach-sunset-in-softpastels.jpg' },
   { type: 'paintings', title: 'Beyond', metadata: 'October 2021, Mixed Media on 300GSM A3 sheet',  description: 'This painting was inspired by some goldfish painting I saw on Pinterest and got obsessed with. So the rest of the painting was essentially made to house those goldfish, LOL. Over time, I started seeing the painting differently. The goldfish inside the glass bowl began to feel like the thoughts inside our own heads, swirling around in familiar circles. Outside of it sits an ocean, chaotic and alive, full of things far stranger and bigger than we can fully comprehend. Perhaps there is always more beyond the limits of our own thinking.', imageUrl: 'assets/gallery-paintings/beyond.jpg' },
   { type: 'paintings', title: 'Mother', metadata: 'Acrylics on A3 Canvas sheet', description: 'This is a painting inspired by Frida Kahlo\'s \"The Love Embrace of the Universe\". I have always found the colours and themes in Frida\'s paintings very grim - beautiful, but rooted in emotions and experiences I can empathize with, but not relate to. So here is my very cheerful (albeit much shallower in symbolism) adaptation of her work.', imageUrl: 'assets/gallery-paintings/mother.jpg' },
-  { type: 'paintings', title: 'Dreams', metadata: 'Acrylics on A3 Canvas sheet', description: 'The artistic inspiration behind this piece came from the floating lanterns of my all-time favourite comfort movie, Tangled. The core idea here is about dreams, and the strange contradiction they carry. Our own dreams feel deeply personal, almost world-defining. Yet every person on this planet carries dreams of their own, millions of them overlapping, colliding, and sometimes impossible to coexist with one another. Somehow, we continue to hold onto them anyway.', imageUrl: 'assets/gallery-paintings/dreams.jpg' },  
-  { type: 'me', title: 'Cycling around Delhi', description: 'It\'s sort of become a tradition to go cycling around every new city we visit.', imageUrl: 'assets/gallery-me/cycling.jpg' },
-  { type: 'me', title: 'My first speaker poster', description: 'I presented my first conference talk at PyDelhi.', imageUrl: 'assets/gallery-me/pydelhi.jpg' },
-  { type: 'me', title: 'My engg degree jajaja', description: 'Graduated from IGDTUW with a good-ish 9.23 GPA.', imageUrl: 'assets/gallery-me/igdtuw.jpg' },
-  { type: 'me', title: 'GenSec at the Intl fest at FASN', description: '', imageUrl: 'assets/gallery-me/fasn.jpg' },
+  { type: 'paintings', title: 'Dreams', metadata: 'Acrylics on A3 Canvas sheet', description: 'The artistic inspiration behind this piece came from the floating lanterns of my all-time favourite comfort movie, Tangled. The core idea here is about dreams, and the strange contradiction they carry. Our own dreams feel deeply personal, almost world-defining. Yet every person on this planet carries dreams of their own, millions of them overlapping, colliding, and sometimes impossible to coexist with one another. Somehow, we continue to hold onto them anyway.', imageUrl: 'assets/gallery-paintings/dreams.jpg' }, 
+  { type: 'me', title: 'Surfing in Varkala', metadata: 'February 2026', description: 'I had always maintained that I was not a solo travelling kinda person, that I just wouldn\'t be able to enjoy all by myself. And yet, I loved this five or so days long trip to Varkala - surfing, kayaking in the beautiful Kerala backwaters, and seaside raves with absolute strangers - reminds me to keep challenging my own opinions every now and then!', imageUrl: 'assets/gallery-me/varkala.jpg' },
+  { type: 'me', title: 'My first speaker poster', metadata: 'August 2024', description: 'I presented my first conference talk at PyDelhi.', imageUrl: 'assets/gallery-me/pydelhi.jpg' },
+  { type: 'me', title: 'Contributing to Open Source scientific Python ecosystem', metadata: 'July 2024', description: 'This is a picture from Outreachy\'s 1000 intern celebration.', imageUrl: 'assets/gallery-me/outreachy.jpg' },
+  { type: 'me', title: 'My engg degree woohoo', metadata: 'May 2025', description: 'Graduated from IGDTUW with a good-ish 9.23 GPA.', imageUrl: 'assets/gallery-me/igdtuw.jpg' },
+  { type: 'me', metadata: 'November 2020', title: 'GenSec at the Intl fest at FASN', description: '', imageUrl: 'assets/gallery-me/fasn.jpg' },
   { type: 'me', title: 'Working at Motorq', description: '', imageUrl: 'assets/gallery-me/motorq.JPG' },
-  { type: 'me', title: 'Surfing in Varakala', description: '', imageUrl: 'assets/gallery-me/varkala.jpg' },
+  { type: 'me', title: 'Cycling around Delhi', description: 'It\'s sort of become a tradition to go cycling around every new city we visit.', imageUrl: 'assets/gallery-me/cycling.jpg' },
 ];
 const blogPosts = [
   { id: '1', title: 'First Blog Post Title', date: 'March 15, 2024', excerpt: 'A short excerpt or introduction to what this post is about. Something interesting that makes people want to read more.', body: 'A short excerpt or introduction to what this post is about. Something interesting that makes people want to read more. This is the full post body in static mode.' },
@@ -55,6 +56,9 @@ const projectModalYear = document.getElementById('project-modal-year');
 const projectModalDescription = document.getElementById('project-modal-description');
 const projectModalLinkWrap = document.getElementById('project-modal-link-wrap');
 const projectModalLink = document.getElementById('project-modal-link');
+const friendsSubscribeForm = document.getElementById('friends-subscribe-form');
+const friendsSubscribeStatus = document.getElementById('friends-subscribe-status');
+const BREVO_HOSTED_FORM_URL = window.BREVO_HOSTED_FORM_URL || '';
 
 function closeLightbox() {
   if (!lightbox) return;
@@ -162,6 +166,59 @@ function renderRoute() {
   }
 }
 
+async function handleFriendsSubscribe(event) {
+  event.preventDefault();
+  if (!friendsSubscribeForm || !friendsSubscribeStatus) return;
+
+  const submitButton = friendsSubscribeForm.querySelector('button[type="submit"]');
+  const formData = new FormData(friendsSubscribeForm);
+  const email = String(formData.get('email') || '').trim();
+
+  if (!email) {
+    friendsSubscribeStatus.textContent = 'drop your email first :)';
+    return;
+  }
+  if (!BREVO_HOSTED_FORM_URL) {
+    friendsSubscribeStatus.textContent = 'setup glitch: subscription link is missing.';
+    return;
+  }
+
+  friendsSubscribeStatus.textContent = 'one sec, doing a quick vibe check...';
+  if (submitButton instanceof HTMLButtonElement) submitButton.disabled = true;
+
+  try {
+    const bridgeForm = document.createElement('form');
+    bridgeForm.method = 'POST';
+    bridgeForm.action = BREVO_HOSTED_FORM_URL;
+    bridgeForm.target = 'brevo-submit-frame';
+    bridgeForm.style.display = 'none';
+
+    appendHiddenField(bridgeForm, 'EMAIL', email);
+    appendHiddenField(bridgeForm, 'FRIEND_UPDATES', 'all');
+    appendHiddenField(bridgeForm, 'locale', 'en');
+    appendHiddenField(bridgeForm, 'email_address_check', '');
+
+    document.body.appendChild(bridgeForm);
+    bridgeForm.submit();
+    friendsSubscribeStatus.textContent = 'you’re almost in. check your inbox and tap confirm.';
+    friendsSubscribeForm.reset();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'ugh, that glitched. try once more?';
+    friendsSubscribeStatus.textContent = message;
+  } finally {
+    if (submitButton instanceof HTMLButtonElement) submitButton.disabled = false;
+  }
+}
+
+function appendHiddenField(form, name, value) {
+  const input = document.createElement('input');
+  input.type = 'hidden';
+  input.name = name;
+  input.value = value;
+  form.appendChild(input);
+}
+
+
 document.querySelectorAll('[data-project-id]').forEach((card) => {
   card.addEventListener('click', () => {
     const project = projectItems.find((item) => item.id === card.dataset.projectId);
@@ -232,6 +289,9 @@ if (projectModal) {
   projectModal.addEventListener('click', (event) => {
     if (event.target === projectModal) closeProjectModal();
   });
+}
+if (friendsSubscribeForm) {
+  friendsSubscribeForm.addEventListener('submit', handleFriendsSubscribe);
 }
 
 window.addEventListener('hashchange', renderRoute);
