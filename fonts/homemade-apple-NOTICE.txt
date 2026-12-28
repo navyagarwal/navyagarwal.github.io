@@ -1,0 +1,3 @@
+homemade-apple.woff2 is based on Homemade Apple, Copyright (c) 2010 by Font Diner, Inc., Apache License 2.0.
+Changed from the original: plain capitals added (used for I, T, F, G, S, R, Q, Z and wherever capitals stand together),
+wider spacing around capitals and between words, converted to WOFF2, internal name.
